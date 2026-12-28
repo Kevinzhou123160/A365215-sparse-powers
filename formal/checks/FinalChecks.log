@@ -1,0 +1,2 @@
+'SparsePowers.Certificate.Sieve.exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.Sieve.final_back' depends on axioms: [propext, Classical.choice, Quot.sound]

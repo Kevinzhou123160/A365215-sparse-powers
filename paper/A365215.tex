@@ -1,0 +1,896 @@
+% Standalone English manuscript. Compile twice with LaTeX or once using Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdfauthor={Kevinzhou123160}, pdfsubject={OEIS A365215 and A364650, version 1.0.0}, pdftitle={Powers of three with at most fifty nonzero binary digits}]{hyperref}
+
+\definecolor{teal}{rgb}{0.015,0.35,0.34}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Powers of three and binary weight}
+\fancyhead[R]{\small A365215 \enspace / \enspace A364650}
+\fancyfoot[L]{\small Computer-assisted proof \enspace $\cdot$ \enspace Research draft}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\footrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Finite claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\wt}{s}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\res}[2]{[#1]_{#2}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\raggedbottom
+\title{\vspace{-1.6em}\bfseries Powers of three with at most fifty\\ nonzero binary digits}
+\author{\href{https://github.com/Kevinzhou123160}{Kevinzhou123160}}
+\date{\vspace{-0.8em}\small 28 December 2026 \enspace $\cdot$ \enspace \href{https://github.com/Kevinzhou123160/A365215-sparse-powers/releases/tag/v1.0.0}{Version 1.0.0} \enspace $\cdot$ \enspace Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonnegative integer $x$, let $s(x)$ denote its binary digit sum.
+We give a computer-assisted proof that $s(3^k)\le 50$ exactly for
+$0\le k\le67$ with $k\notin\{60,61,63,64,65\}$.
+This determines the maxima and the sizes of all the level sets of
+$k\mapsto s(3^k)$ through level 50. The proof couples binary carries
+at lengths 108 and 180 to force a residue at length 540.
+A weight inequality then converts successive cyclic projections into
+ordinary sums of nonnegative integers. Congruence tests on these sums
+give a terminating chain of 105 lifts. The Lean 4 companion verifies
+the reduction and the 105 lifts. The initial exclusions still rely on
+external computations, including a complete period of
+$287\,476\,712\,523\,000$ positions.
+\end{abstract}
+
+\section{The result}
+Write $\N=\{0,1,\ldots\}$ and
+$E_n=\{k\in\N:s(3^k)=n\}$. Set $a(n)=\max E_n$, with
+$\max\varnothing=-1$, and $c(n)=\#E_n$. These are OEIS A365215 and
+A364650, respectively \cite{max,count}. The target in \cite{lts}
+asks for $a(23),\ldots,a(50)$.
+Dimitrov and Howe \cite{dh} proved by elementary congruence methods
+that $s(3^k)\le22$ if and only if $k\le25$.
+The present calculation starts from the binary representations themselves
+and does not require a preliminary upper bound for $k$.
+
+\begin{theorem}\label{main}
+For every $k\in\N$,
+\[
+  s(3^k)\le50 \quad\Longleftrightarrow\quad
+  k\in\{0,\ldots,59\}\cup\{62,66,67\}.
+\]
+In particular $s(3^k)\ge51$ for all $k\ge68$, and the starting point 68
+is best possible.
+\end{theorem}
+
+\begin{corollary}
+The complete sets $E_n$ for $23\le n\le50$ are as in Table~\ref{sets}.
+Thus the two sequences are determined through weight 50.
+The powers of three expressible as a sum of at most 50 powers of two,
+even allowing repetitions, are exactly the 63 powers in Theorem~\ref{main}.
+\end{corollary}
+
+Indeed, merging two equal binary powers reduces the number of summands
+and preserves their sum. Conversely, binary expansion provides a
+representation with exactly $s(x)$ summands. The last finite check is
+especially short. For $0\le k\le67$ the only weights above 50 are
+$56,56,57,56,51$ at $k=60,61,63,64,65$, respectively, and $s(3^{67})=47$.
+
+
+\begin{table}[t]
+\centering
+\caption{Complete exponent sets from weight 23 through 50.}\label{sets}
+\small
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{clrr@{\qquad\qquad}clrr}
+\toprule
+$n$ & $E_n$ & $a(n)$ & $c(n)$ & $n$ & $E_n$ & $a(n)$ & $c(n)$\\
+\midrule
+$23$ & $\varnothing$ & $-1$ & $0$ & $37$ & $\varnothing$ & $-1$ & $0$ \\
+$24$ & $26$ & $26$ & $1$ & $38$ & $42,47$ & $47$ & $2$ \\
+$25$ & $28,29,30$ & $30$ & $3$ & $39$ & $41,43,54,56$ & $56$ & $4$ \\
+$26$ & $31,32$ & $32$ & $2$ & $40$ & $57$ & $57$ & $1$ \\
+$27$ & $36$ & $36$ & $1$ & $41$ & $48,50$ & $50$ & $2$ \\
+$28$ & $40$ & $40$ & $1$ & $42$ & $52,55,58$ & $58$ & $3$ \\
+$29$ & $34$ & $34$ & $1$ & $43$ & $\varnothing$ & $-1$ & $0$ \\
+$30$ & $27$ & $27$ & $1$ & $44$ & $\varnothing$ & $-1$ & $0$ \\
+$31$ & $\varnothing$ & $-1$ & $0$ & $45$ & $46,66$ & $66$ & $2$ \\
+$32$ & $35,39$ & $39$ & $2$ & $46$ & $51$ & $51$ & $1$ \\
+$33$ & $49$ & $49$ & $1$ & $47$ & $67$ & $67$ & $1$ \\
+$34$ & $33,37,44,45$ & $45$ & $4$ & $48$ & $59$ & $59$ & $1$ \\
+$35$ & $53$ & $53$ & $1$ & $49$ & $62$ & $62$ & $1$ \\
+$36$ & $38$ & $38$ & $1$ & $50$ & $\varnothing$ & $-1$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Folding and rigidity}
+For $m\ge1$ write $\res{x}{m}$ for the least nonnegative residue.
+Let $T\ge1$, $B=2^T$ and $M_T=B-1$. Write $x$ in base $B$, with
+digits $x_j$ starting at the least significant digit, and set
+$S=\sum_j x_j$. Then $S\equiv x\pmod{M_T}$ and
+$\sum_j s(x_j)=s(x)$. To control the sum $S$, put $m=B/2$ and define
+\[
+ \mu_T(u)=s(\res{u}{m})+\lfloor u/m\rfloor .
+\]
+This agrees with $s$ on $[0,B)$. It is subadditive. Indeed, if
+$u=pm+r$ and $v=qm+r'$ with $0\le r,r'<m$, then
+$\mu_T(u+v)=p+q+s(r+r')\le p+q+s(r)+s(r')$ by ordinary binary
+carrying. Thus $\mu_T(S)\le s(x)$. We also have
+$\mu_T(u+B)=\mu_T(u)+2$. As $\mu_T(1)=1$, it follows that
+\begin{equation}\label{inc}
+ \mu_T(u+M_T)\ge\mu_T(u)+1.
+\end{equation}
+
+\begin{lemma}[Folding]\label{fold}
+For all $x\in\N$, $s(\res{x}{M_T})\le s(x)$. If $x>0$ and $s(x)<T$,
+then $\res{x}{M_T}>0$.
+\end{lemma}
+\begin{proof}
+Write $S=\res{x}{M_T}+nM_T$ with $n\ge0$.
+Equation~\eqref{inc} gives the first inequality.
+If $x>0$ and $M_T\mid x$, then $S$ is a positive multiple of $M_T$, so
+$s(x)\ge\mu_T(S)\ge\mu_T(M_T)=T$.
+\end{proof}
+
+\begin{lemma}[Exact block sum]\label{sum}
+Suppose that $y=\res{H}{M_T}>0$, $s(H)\le s(y)+c$, $c\in\N$,
+and $R=2^c y<M_T$. For any $d\ge1$, write
+\[
+ \res{2^cH}{M_{dT}}= X_0+BX_1+\cdots+B^{d-1}X_{d-1},\qquad 0\le X_r<B.
+\]
+Then $\sum_r X_r=R$ and $\sum_r s(X_r)\le s(H)$.
+\end{lemma}
+\begin{proof}
+The weight inequality follows from Lemma~\ref{fold} and
+$s(2^cH)=s(H)$. Write $S=\sum X_r$. Since $M_T\mid M_{dT}$,
+$S\equiv R\pmod{M_T}$. Also $\mu_T(S)\le s(y)+c$.
+But
+\[
+ \mu_T(R+M_T)=\mu_T(R-1+B)=s(R-1)+2
+ =c+s(y-1)+2\ge c+s(y)+1 .
+\]
+By \eqref{inc} the same strict obstruction holds for every larger
+representative. This leaves $S=R$.
+\end{proof}
+
+
+\section{The finite claims and their scope}\label{reduction}
+Let $N_{T,b}=2^bM_T$. For $A=\ell+2^bH$ with $0\le\ell<2^b$,
+\begin{equation}\label{project}
+ \res{A}{N_{T,b}}=\ell+2^b\res{H}{M_T}.
+\end{equation}
+By Lemma~\ref{fold}, this projection cannot increase weight. When
+$s(A)<T$ and $A\ge 2^b$, the projection is at least $2^b$.
+
+Use the constants
+\begin{align*}
+ P&=8914077901913184000,\\
+ T_*&=51074935686807595380291698781868523520,\\
+ g&=8911343150678936602451075599747331734674541900332007424,
+ \qquad P_*=Pg .
+\end{align*}
+In particular $540\mid T_*$. The following formulations, called
+\file{Front} and \file{Back} in the companion, quantify only over
+bounded sets. In each case just a small selection of the available
+divisors is used to prove the claim.
+
+\begin{claim}[Front]\label{front}
+Let $7\le e<7+P$, $2^{10}\le D<N_{540,10}$ and $s(D)\le50$.
+For each positive divisor $q$ of $N_{540,10}$ such that
+$3^{7+P}\equiv3^7\pmod q$, suppose that $D\equiv3^e\pmod q$.
+Then $e\le67$ and $D=3^e$.
+\end{claim}
+
+\begin{claim}[Back]\label{back}
+Let $7\le i\le67$, $s(3^i)\le50$, $0\le j<g$ and
+$K=i+Pj$. Let $0\le D<N_{T_*,111}$, $s(D)\le50$ and
+$D\equiv3^i\pmod{N_{540,10}}$. For each positive divisor $q$ of
+$N_{T_*,111}$ such that $3^{P_*}\equiv1\pmod q$, suppose
+$D\equiv3^K\pmod q$. Then $D=3^i$.
+\end{claim}
+
+\begin{proof}[Proof of Theorem~\ref{main} given the finite claims]
+Suppose $k\ge68$ and $s(A)\le50$ where $A=3^k$. Take
+$e=7+\res{k-7}{P}$ and $D=\res{A}{N_{540,10}}$.
+By \eqref{project} this $D$ has the required weight and lower bound.
+For each divisor in Claim~\ref{front}, the period identity at exponent 7
+propagates to every exponent at least 7 by multiplication. Thus the
+claim applies, giving $i=e\le67$, $s(3^i)\le50$ and $k=i+Pv$ with $v\ge0$.
+
+Take $j=\res{v}{g}$ and now $D=\res{A}{N_{T_*,111}}$. The first
+projection is preserved since $N_{540,10}\mid N_{T_*,111}$.
+Moreover $k=K+P_*\lfloor v/g\rfloor$, so every divisor test in
+Claim~\ref{back} holds. Hence $D=3^i<2^{111}$. Applying \eqref{project}
+at the final length forces $A<2^{111}$ and $A=D=3^i$, a contradiction.
+Checking the 68 remaining exponents gives the stated classification.
+\end{proof}
+
+
+\section{Coupling the two projections}\label{pair}
+In this section $D,e$ satisfy the hypotheses of Claim~\ref{front}.
+Write $D=u+2^{10}Y$, $0\le u<1024$ and $0<Y<M_{540}$.
+Set $r=\res{Y}{M_{108}}$ and $s'=\res{Y}{M_{180}}$.
+Both are positive, by Lemma~\ref{fold}.
+
+\subsection{Complete periods}
+Put $P_1=33488640$, $P_2=287476712523000$. Modular powering gives
+\[
+ 3^{4+P_1}\equiv81\pmod{N_{108,10}},\qquad
+ 3^{3+P_2}\equiv27\pmod{N_{180,5}}.
+\]
+Both moduli divide $N_{540,10}$, and $P=\lcm(P_1,P_2)$.
+Let $i=4+\res{e-4}{P_1}$ and $j=3+\res{e-3}{P_2}$.
+In each period retain exactly those indices for which the least residue
+of the indicated power of three has weight at most 50 and is at least
+$2^b$. These are necessary conditions by \eqref{project} applied to $D$.
+The two complete scans give
+\[
+\begin{array}{crrr}
+T & b &\text{number of indices examined}&\text{indices retained}\\ \hline
+108 & 10 & 33\,488\,640 & 1\,913\,152\\
+180 & 5 &287\,476\,712\,523\,000 & 35\,785 .
+\end{array}
+\]
+The reference loop for length 180 starts at $x=27$. For each
+$j=3,\ldots,P_2+2$ it emits $j$ if $x\ge32$ and $s(x)\le50$, then
+replaces $x$ by $\res{3x}{32 M_{180}}$. The same loop starting at
+$81$ modulo $1024M_{108}$ handles length 108. Full-period
+reconstructions are described in Section~\ref{census}.
+
+\subsection{Joining indices}
+We have $\gcd(P_1,P_2)=1080$, $\gcd(P_1,32P_2)=34560$, and
+$\lcm(P_1,32P_2)=P$. For a retained $j$, the 32 possible extensions
+$j+vP_2$ with $0\le v<32$ give distinct keys modulo 34560 and
+exhaust the keys congruent to $j$ modulo 1080.
+Every key determines $u$ since $256\mid34560$ and
+$3^{256}\equiv1\pmod{1024}$.
+Let $x=\res{3^j}{32M_{180}}$. The residue of $Y$ is then
+\[
+ s'=\res{(x-u)2^{-10}}{M_{180}}.
+\]
+Throughout the paper, negative powers of two in congruences denote
+modular inverses at odd moduli. Retain only extensions with
+$s'>0$ and $s(u)+s(s')\le50$. Join each one to all retained $i$
+with the same key. This gives $162\,203$ extensions and
+$17\,175\,463$ comparisons. Each pair determines $e$ uniquely in
+$[7,7+P)$ by the Chinese remainder theorem (CRT).
+At any modulus with $3^P\equiv1$, the program may use the representative
+of $e$ in $[0,P)$ instead.
+
+\subsection{A lower bound from cyclic carries}
+To fold $Y$ to length 108, distribute each nonzero bit by its position
+modulo 108. Merge any two units at a position into one at the next,
+with the last position feeding the first. Every merge decreases the
+number of units by one and preserves the residue. The final word is
+$r$, since it has fewer than 108 ones and therefore cannot be all ones.
+The same applies to length 180.
+
+Group positions by their index $t$ modulo 36. Let $y_t,r_t,s_t$
+be the numbers of set bits of $Y,r,s'$ in column $t$.
+Let $U_t,V_t$ count the total carries leaving column $t$ in the
+respective folds. Then, cyclically,
+\[
+ y_t=r_t+2U_t-U_{t-1}=s_t+2V_t-V_{t-1}.
+\]
+Consequently $w_t=U_t-V_t$ is uniquely determined by the following equations.
+\begin{equation}\label{diff}
+ 2w_t-w_{t-1}=s_t-r_t,\qquad
+ w_{35}=\frac{\sum_{t=0}^{35}(s_t-r_t)2^t}{2^{36}-1}.
+\end{equation}
+The second formula follows by weighting the first by $2^t$ and summing.
+Write $x^+=\max(x,0)$. There are nonnegative integers $e_t$ with
+$U_t=w_t^++e_t$ and $V_t=(-w_t)^++e_t$.
+Summing without weights shows that
+\begin{equation}\label{slack}
+ 0\le\sum_t e_t\le h=50-s(u)-s(r)-\sum_t w_t^+ .
+\end{equation}
+This leaves $90\,013$ pairs. Of these, $43\,504$ have $h=0$.
+
+
+The scalar audit uses \eqref{diff} directly. Here is a verification of
+the faster mask implementation in \file{front50.py}.
+Cyclically add the three 36-bit blocks of $r$, and separately the five
+of $s'$, taking a positive multiple of $2^{36}-1$ to be the all-ones word.
+The two final words agree because $r,s'$ are positive and congruent
+modulo $2^{36}-1$.
+If the two carry totals out of column $t$ are $C_t,D_t$, the same
+difference equation gives $w_t=D_t-C_t$. Hence
+\[
+ h=50-s(u)-s(s')-\sum_t(C_t-D_t)^+ .
+\]
+When two words $a,b$ are added with end-around carry to make $v$,
+the word $a\mathbin{\mathrm{xor}} b\mathbin{\mathrm{xor}} v$ is the
+mask of the incoming carries. The outgoing mask is a common rotation.
+Since $C_t\le2$, it suffices to record for each side which positions
+have at least one and at least two carries. Counting the positions
+present only on the first side at each threshold gives the last sum.
+
+\section{Resolving all the remaining pairs}\label{resolve}
+We give two exhaustive procedures with complementary cost profiles.
+The threshold separating them is only for speed.
+Set $B=2^{180}$ and
+\[
+ \begin{aligned}m&=4251995867679572461623681241002532903001371,\\
+ Q&=271\cdot811\cdot15121\cdot541\cdot30241\cdot49681.\end{aligned}
+\]
+Direct checks give
+\[
+ m\mid B^2+B+1,\quad \gcd(m,2(B-1))=1,\quad
+ 3^P\equiv1\pmod m,\quad 2^{540}\equiv3^P\equiv1\pmod Q.
+\]
+Thus both $m$ and $Q$ are among the tests in Claim~\ref{front}.
+
+\subsection{A triangle in a two-dimensional lattice}
+For each remaining pair with $j\le67$, the program checks that
+$3^j-u=2^\alpha z>0$ with $z$ odd, $z<M_{180}$.
+The word $H=\res{2^{10-\alpha}Y}{M_{540}}$ is a rotation of $Y$,
+so $s(H)=s(Y)$, and $\res{H}{M_{180}}=z$.
+Let $c=50-s(u)-s(z)\ge0$ and $R=2^c z$.
+Use the present procedure only for $R^2<2000m$, which implies
+$R<M_{180}$. All other pairs use the next procedure.
+
+Apply Lemma~\ref{sum} at length 180 with $d=3$. Write the three blocks
+as $R-x-y,x,y$. Then
+\begin{equation}\label{triangle}
+ x,y\ge0,\quad x+y\le R,\qquad s(x)+s(y)+s(R-x-y)\le50-s(u).
+\end{equation}
+Since $D-u\equiv2^{\alpha-c}(R+(B-1)x+(B^2-1)y)\pmod m$,
+subtraction of $3^j-u=2^{\alpha-c}R$ gives
+\begin{equation}\label{linear}
+ x+(B+1)y\equiv (3^e-3^j)2^{c-\alpha}(B-1)^{-1}=:\delta\pmod m .
+\end{equation}
+The following two vectors lie in the kernel of the linear map on
+the left of \eqref{linear}.
+\begin{align*}
+ E&=(-1358899719667434749225,-1013783594712760070689),\\
+ F&=( 1013783594712760070689,-2372683314380194819914).
+\end{align*}
+Their determinant is $m$, which equals the index of that kernel
+because the map is onto. Thus all solutions are
+$(x,y)=(\delta,0)+nE+lF$, $n,l\in\Z$.
+With $F=(f,g')$, we have $-g'>f>0$. Bound $mn=(x-\delta)g'-yf$
+at the three vertices of the triangle. For each integer $n$ in the
+resulting interval, write $(X,Z)=(\delta,0)+nE$. Exactly the integers
+$l$ in
+\[
+ \max\left\{-X/f,\ (X+Z-R)/(-f-g')\right\}\le l\le Z/(-g')
+\]
+give points in the triangle. These bounds are implemented with integer
+division, including negative endpoints. Test \eqref{triangle} on all
+points found. If only $(0,0)$ survives, all of the mass is in the first
+block, so $D\equiv3^j\pmod{M_{540}}$.
+
+
+\subsection{A graph of 36 matrices}
+For each remaining pair, enumerate every possible 540-bit word $Y$
+obeying the weight bound and the two projections. For each column
+$t$, place bit $t+36m'$ in row $m'\bmod3$, column $m'\bmod5$ of a
+$3\times5$ binary matrix, $0\le m'<15$. This is a bijection. The row
+and column sums respectively give the raw digit counts before carrying
+to lengths 108 and 180.
+Let $\mathbf r_t,\mathbf s_t$ denote the 3 and 5 observed digits.
+Let $\mathbf U_t,\mathbf V_t$ be the corresponding outgoing carry
+vectors, with sums $U_t,V_t$. The margins must equal
+\[
+ \mathbf r_t+2\mathbf U_t-\mathbf U_{t-1},\qquad
+ \mathbf s_t+2\mathbf V_t-\mathbf V_{t-1}.
+\]
+At $t=0$, each incoming vector on the right is permuted so that the
+last bit of each block feeds the first bit of the next block. In
+reverse traversal the inverse permutation is a left rotation by one.
+
+A component of $\mathbf U_t$ cannot exceed 4. Indeed the maximum $m'$
+satisfies $2m'\le5+m'$. Equality at $m'=5$ would require the previous
+carry to be 5 and the current raw count to be 5. Continuing around the
+entire cycle would make $Y$ all ones. Analogously, a component of
+$\mathbf V_t$ cannot exceed 2.
+
+For every pair in this branch the program checks $0\le h<36$.
+Order the columns by $(|w_t|,t)$. At least one of the first $h+1$
+positions satisfies $e_t=0$, by \eqref{slack}. Classify by the first
+such position, requiring all earlier positions in this ordering to have
+$e_t\ge1$. At the chosen position enumerate every initial vector pair
+with sums $w_t^+,(-w_t)^+$. The difference $w_t$ can be nonzero.
+In fact five pairs have fewer than $h+1$ positions with $w_t=0$.
+
+Proceed backwards in the original cyclic column order for 36 steps.
+Given the current carry vectors, enumerate the preceding $e_{t-1}$,
+the preceding vectors and all matrices realizing the required margins.
+Reserve one unit of the budget for every still unvisited position
+where a positive common carry was required.
+The implementation indexes the $2^{15}$ matrices once by their margins.
+Require return to the initial vectors and zero common excess at the
+anchor. Every admissible word yields such a closed traversal.
+
+Each traversal must pass the additional test
+\begin{equation}\label{target}
+ Y\equiv(3^e-u)2^{-10}\pmod Q.
+\end{equation}
+At each layer, identify states with the same vectors and accumulated
+common carry count. Keep a separate edge label for each possible
+matrix, equal to the sum of its bit contributions modulo $Q$.
+The graph is acyclic with time as the layer index.
+
+For full coverage at manageable cost, compute for each vertex the
+number $p$ of paths into it and the number $s_0$ of paths from it
+to a terminal. On any complete path $p$ never decreases and $s_0$
+never increases. Mark a nonterminal vertex left when $p\le s_0$,
+and all other vertices right. Every complete path has exactly one
+left-to-right edge. For each such edge list all prefix and suffix sums
+and match complementary residues in \eqref{target}, with multiplicities.
+As a check the number of paths accounted for is compared to the direct
+dynamic count before the modular test.
+
+\subsection{Conclusion of the first claim}
+Here and below the programs are part of the computer-assisted proof.
+The exact outputs of \file{front50.py} are
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Method & Pairs tested & Pairs excluded & Pairs surviving\\
+\midrule
+Triangle & $54\,895$ & $54\,851$ & 44\\
+Matrices & $35\,118$ & $35\,106$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+There were $135\,886\,412\,666$ matrix paths before the last test.
+The 56 surviving pairs are precisely $i=j$ with
+$i\in\{7,\ldots,59,62,66,67\}$. Thus $e=i$.
+On these pairs the triangle test allows just $(0,0)$, or the graph
+test permits exactly one path. The value $D=3^i$ itself satisfies all
+conditions. In the triangle case, congruence modulo $M_{540}$ and
+equality of the low ten bits give equality in the specified interval.
+In the graph case, the path determines $Y$ uniquely. This proves
+Claim~\ref{front}.
+
+
+\section{Lifting from length 540}\label{lift}
+We turn to Claim~\ref{back}. Fix $i,K,D$ as there and put $a=3^i$.
+The invariant at length $T$ and period $p$ is
+\begin{equation}\label{inv}
+ D\equiv a\pmod{M_T},\qquad K=i+pv,\qquad v\in\N.
+\end{equation}
+Initially $(T,p)=(540,P)$. Every odd modulus $q$ used in this
+section is checked to divide $M_{T_*}$ and to satisfy $3^{P_*}\equiv1
+\pmod q$, so that $D\equiv3^K\pmod q$ throughout.
+We set $b=\nu_2(p)+2$, checking that $b\le111$, $p\mid P_*$ and
+$3^p\equiv1\pmod{2^b}$. The test at $2^b$ then implies
+$\ell=\res{D}{2^b}=\res{a}{2^b}$.
+
+Write $H=(D-\ell)/2^b$ and $y=\lfloor a/2^b\rfloor$.
+Since $a<M_T$ and 2 is invertible modulo $M_T$, we have
+$\res{H}{M_T}=y$. If $y=0$, Lemma~\ref{fold} forces $H=0$ and $D=a$.
+For $y>0$, set $c=50-s(a)$ and $R=2^c y$.
+Then $s(H)\le s(y)+c$ and $R\le2^{50}3^{67}<2^{157}<M_T$.
+
+Let $d\ge2$ be the proposed multiplier of the length. Put $L=2^T$.
+Apply Lemma~\ref{sum} to obtain blocks $X_0,\ldots,X_{d-1}$.
+We have
+\begin{align}
+ \sum_r X_r&=R,\qquad \sum_r s(X_r)\le50-s(\ell),\label{cap}\\
+ D-a&\equiv 2^{b-c}\sum_{r=1}^{d-1}X_r(L^r-1)\pmod{M_{dT}}.\label{liftid}
+\end{align}
+Thus it suffices to force $X_r=0$ for $r\ge1$. At that point the
+congruence in \eqref{inv} holds at $dT$.
+
+\subsection{Four doublings}
+With $d=2$ put $Z=X_1$. At an odd modulus $q$ with $L\equiv-1$
+one obtains from \eqref{liftid}
+\begin{equation}\label{double}
+ Z\equiv a2^{c-b-1}(1-3^{pv})\pmod q,\qquad
+ 0\le Z\le R,\qquad s(Z)+s(R-Z)\le50-s(\ell).
+\end{equation}
+At each step choose a modulus $q_0$ with $3^p\equiv1\pmod{q_0}$,
+so $q_0\mid Z$. If $R<q_0$ this suffices. Otherwise use two more
+moduli $q_1,q_2$, pairwise coprime with each other and $q_0$, with
+$R<q_0q_1q_2$. For all three, the identity $2^T\equiv-1$ is checked.
+
+The parameters in \file{DOUBLES} of \file{lifts.py} give the moduli
+and the exact orders $d_r=\ord_{q_r}(3^p)$ for $r=1,2$.
+To check the order $d_r$, the program verifies the power $d_r$ and
+tests that no $d_r/f$ works for any distinct prime factor $f$ of $d_r$.
+These small orders are factored by trial division. For example, the full
+choice at $T=540$ is
+\begin{align*}
+ q_0&=17\cdot241\cdot433\cdot2161\cdot21601,\\
+ (q_1,d_1)&=(61681\cdot4562284561,58853),\\
+ (q_2,d_2)&=(38737\cdot33975937,269\cdot113).
+\end{align*}
+
+Enumerate $v$ modulo $d_1$ and $d_2$ independently. Even if some
+pairs of residues do not arise from a common $v$, no possible $v$
+is lost. Write $z_r$ for the right side of \eqref{double} modulo $q_r$
+and $N=q_1q_2$. Form the two lists
+\[
+ u=q_2\res{z_1(q_0q_2)^{-1}}{q_1},\qquad
+ w=q_1\res{z_2(q_0q_1)^{-1}}{q_2}.
+\]
+Then $Z/q_0\equiv u+w\pmod N$. Sort the $w$ list and append a
+copy shifted by $N$. For each $u$ let $v_0=\res{-u}{N}$. Take by
+binary search all entries $w'$ in the closed interval
+$[v_0,v_0+\lfloor R/q_0\rfloor]$. This interval has length less than
+$N$, and gives exactly the possible values $Z=q_0(w'-v_0)$
+for the pair of lists. Check the weight condition in \eqref{double}.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$T$ & $b$ & Interval matches tested & Period multiplier \\
+\midrule
+540 & 10 & 680 & $1\,788\,954\,641$\\
+1080 & 10 & $55\,666\,029$ & $69\,228\,764\,747$\\
+2160 & 10 & 19 & $25\,856$\\
+4320 & 18 & 51 & $9\,207\,808$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only $Z=0$ passes at each step. Hence $D\equiv a\pmod{M_{2T}}$.
+For each of the two full moduli this implies $3^{pv}\equiv1\pmod{q_r}$
+by cancellation of $3^i$. Thus $\lcm(d_1,d_2)\mid v$, and $p$ may be
+multiplied by that least common multiple. This reasoning also applies
+when a shorter pair, or just $q_0$, was used to force $Z=0$.
+
+
+\subsection{A tripling and the last 100 rows}
+At $T=8640$ we have $b=33$. Use $d=3$ and
+\[
+ q=12221652169844248906845756220809475820693085075678650571656983 .
+\]
+The direct checks are $q\mid L^2+L+1$, $\gcd(q,L-1)=1$,
+$3^p\equiv1\pmod q$ and $R^2<q$ for every remaining $i$.
+It follows from \eqref{liftid} that $q\mid X_1+(1+L)X_2$.
+Multiplying by $X_1-LX_2$ gives
+\[
+ q\mid X_1^2+X_1X_2+X_2^2,\qquad
+ 0\le X_1^2+X_1X_2+X_2^2\le R^2<q.
+\]
+This forces $X_1=X_2=0$, giving $T=25920$.
+
+The list \file{TAIL} in \file{lifts.py} specifies the last 100
+triples $(d,q,f)$. For the 96 rows with $d=2$, verify
+$2^T\equiv-1$, $3^{pf}\equiv1\pmod q$ and $q>R$.
+For every $v$ in $1,\ldots,f-1$, the least nonnegative residue on
+the right side of \eqref{double} exceeds $R$. In total this requires
+3308 such tests. Hence $f\mid v$ and $Z=0$, which permits the update
+$(T,p)\mapsto(2T,pf)$.
+
+The other four rows use $d=7,11,17,19$ with $f=1$.
+In each case the following lemma applies.
+
+\begin{lemma}[Odd prime lifts]\label{norm}
+Assume \eqref{cap} and \eqref{liftid} with $d$ prime.
+Suppose $q$ is odd, $D\equiv a\pmod q$,
+$1+L+\cdots+L^{d-1}\equiv0\pmod q$ and $q>(2R)^{d-1}$.
+Then $X_r=0$ for $1\le r<d$.
+\end{lemma}
+\begin{proof}
+Put $F(X)=\sum_{r=1}^{d-1}X_r(1-X^r)$. Since $L^d\equiv1\pmod q$,
+\eqref{liftid} implies $F(L)\equiv0\pmod q$. In $\Z[X]/(X^d-1)$
+form
+\[
+ G(X)=\prod_{j=1}^{d-1}F(X^j).
+\]
+Substitution $X\mapsto X^b$ for any $1\le b<d$ permutes the factors.
+This action is transitive on the nonzero exponents modulo $d$, so
+$G(X)=A_0+A_1(X+\cdots+X^{d-1})$ for integers $A_0,A_1$.
+Evaluating at $L$ gives $q\mid A_0-A_1$.
+
+If any $X_r>0$ for $r\ge1$, choose a primitive $d$th root of unity
+$\zeta$. Each $F(\zeta^j)$ has positive real part, since
+$\zeta^{jr}\ne1$ for $1\le j,r<d$, and absolute value at most $2R$.
+Consequently
+\[
+ 0<|A_0-A_1|=|G(\zeta)|\le(2R)^{d-1}<q,
+\]
+a contradiction. No primality assumption on $q$ was needed.
+\end{proof}
+
+The required equalities and bounds, including $3^p\equiv1\pmod q$,
+are verified for all four rows. Each permits $T\mapsto dT$ without
+changing $p$. The resulting parameters are exactly $T_*$ and $P_*$
+of Section~\ref{reduction}, with $b=111$. The file \file{data/lifts.csv}
+gives all 105 transitions and the maximum $R$ at each one.
+Now $a<2^{111}$ for every $i\le67$, so $y=0$ and the argument
+following \eqref{inv} gives $D=a$. This proves Claim~\ref{back}
+and completes the proof of Theorem~\ref{main}.
+
+
+\section{Reconstruction of the longest period}\label{census}
+The most expensive finite calculation is the complete length-180
+period. The code uses integers throughout. The three implementations
+below share the same mathematical selection condition.
+Only the first pass is needed for the proof. In all cases offsets
+outside $0,\ldots,P_2-1$ in a padded batch are discarded.
+
+\paragraph{Unit step.}
+The main CUDA kernel stores a residue modulo $2^{185}-32$ in six
+32-bit limbs, with 25 bits in the top limb.
+Each of $n$ threads handles a consecutive interval of length
+$\lceil P_2/n\rceil$, initialized by modular powering.
+To multiply $x$ by 3, write $3x=y+2^{185}w$ with $0\le y<2^{185}$.
+Here $0\le w\le2$. Form $y+32w$ with carry propagation and subtract
+$2^{185}-32$ once if necessary. This suffices since
+$y+32w<2(2^{185}-32)$. The kernel reports every position with
+weight at most 50. The host recomputes every hit in arbitrary precision
+and applies the lower bound $x\ge32$.
+
+\paragraph{Step eight.}
+Starting separately from each class modulo eight, write $x=l+32H$,
+$0\le l<32$, $0\le H<M_{180}$. As $3^8=6561=1+32\cdot205$,
+the low part $l$ is constant and
+\[
+ H\longmapsto\res{6561H+205l}{M_{180}} .
+\]
+The second CUDA kernel stores $H$ in ten base-$2^{18}$ digits.
+The running carry is at most 6560, so each multiply-add fits in
+32 bits. Add the last carry back to the low end. If this addition
+propagates through all the digits, the resulting low digit was less
+than 6560, so a further carry of one can be added without overflow.
+The all-ones word is normalized to zero.
+For $n$ divisible by eight and $L=\lceil P_2/n\rceil$, the offsets
+are $r+8(jL+i)$ for $0\le r<8$, $0\le j<n/8$ and $0\le i<L$.
+This gives each valid offset exactly once.
+Both scans check the sizes of the hit buffers, independently recompute
+all lane states at intermediate points and at the end, and compare
+small examples with arbitrary-precision reference calculations.
+
+\paragraph{Step two on a CPU.}
+Start at both parities and multiply by 9 modulo $M_{180}$.
+If $x=\res{3^j}{32M_{180}}$, then Lemma~\ref{fold} gives
+$s(\res{3^j}{M_{180}})\le s(x)$.
+The CPU implementation reports hits of this weaker test and
+reconstructs $x$ at every hit. It uses three base-$2^{60}$ limbs.
+The products and carries fit in 64 bits. In the optional vectorized
+path an accumulated bitwise OR records any out-of-range digit. If a
+digit ever exceeds the mask, the batch is recomputed by the scalar
+procedure with carry propagation. Since $5\mid M_{180}$, no power of
+three is zero modulo $M_{180}$, so a normalized all-ones triple is
+impossible. Every batch endpoint is checked by exact modular powering.
+
+\paragraph{List comparison.}
+All three full scans produced byte-identical sorted lists of
+$35\,785$ exponents. The CPU pass tested $301\,725$ intermediate hits
+and covered $33\,467$ consecutive batches, recorded in
+\file{data/intervals.txt}. The canonical encoding is one unsigned decimal
+integer per line, each terminated by one LF. Its SHA-256 is
+\begin{center}
+\small\texttt{492216f10bb7a52a847e88ad1af3b2bc91311fe69ab86dd4b6359d33d531bd77}.
+\end{center}
+The checksum identifies the data file. Completeness rests on covering
+the period. A full reconstruction is required to verify that part.
+
+
+\section{An independent check of the finite exclusions}\label{audit}
+A second program after the census exists to test the main construction.
+We describe it to make the scope of this agreement precise.
+The scalar join in \file{audit/cross.py} computes \eqref{diff} one
+column at a time. The sorted triples $(i,j,h)$ agree with the main
+join, including the counts at each $h$. The subsequent enumeration
+uses a different object for every pair, as follows.
+
+\subsection{Rescaling the leaves of a carry tree}
+Use $F=2^{36}$, $E=F^2+F+1$, $M=F^3-1$, $N=F^5-1$, and
+$D'=1+F^5$. Multiply the high word $Y$ by $2^\sigma$ to obtain $H$.
+Choose the rotation to shorten its residue modulo $N$, leaving
+$\sigma=0$ when $i=j$. The residues of $H$ modulo $M,N,Q$ are
+$x,y,z$ respectively. Set $c=50-s(u)-s(y)$ and $R=2^c y$.
+For the audit $R$ need not be smaller than $N$.
+
+Cyclically merge the nonzero bits of $H$ to obtain $y$ modulo $N$.
+There are at most $c$ mergers. A bit at position $p$ that reaches
+position $r$ after $a$ mergers on its path has $p+a\equiv r\pmod{180}$.
+Put $l_p=r+c-a\ge0$. Then for some $t_p\in\Z$,
+\[
+ p+c=l_p+180t_p,\qquad \sum_p 2^{l_p}=R .
+\]
+Indeed, assign a root at $r$ a mass of $2^{r+c}$ and divide the mass
+equally between the two children at each branching.
+Group the summands by $t_p$ modulo three, with sums $U,X,V$
+in that order. They have total weight at most $50-s(u)$.
+Using $(F^5)^3\equiv1$ modulo both $M$ and $Q$ gives
+\begin{align*}
+ N(X+D'V)&\equiv2^c(x-y)\pmod M,\\
+ N(X+D'V)&\equiv2^c(z-y)\pmod Q .
+\end{align*}
+Divide the first congruence by $F-1$ and invert $N/(F-1)$ modulo $E$.
+The second uses the inverse of $N$ modulo $Q$. The program checks
+these coprimalities and $\gcd(E,Q)=1$. Thus
+$X+D'V\equiv\delta\pmod{EQ}$ for a known $\delta$.
+For $R<2^{77}$ use a lattice basis computed at runtime and checked by
+its determinant and congruences. A bounding rectangle in basis
+coordinates encloses the triangle of all possible points.
+
+\subsection{A matrix of blocks}
+For larger $R$, let $m$ be the number of base-$F$ digits needed to
+write $R$. The verified range is $3\le m\le6$.
+Place digit $r$ of the $j$th number among $U,X,V$ in row $r$ and
+column $(r-j)\bmod3$ of an $m\times3$ array, with $j=0,1,2$.
+The row sums add to $R$ with ordinary base-$F$ carries.
+The column sums give $\res{R+N\delta}{M}$ with cyclic carries,
+because $F^5\equiv F^{-1}\pmod M$.
+Enumerate row boundary carries in $\{0,1,2\}$ with initial and final
+carry zero. Enumerate column boundary carries from 0 through $m-1$,
+cyclically. An outgoing carry of $m$ would force all entries to be
+$F-1$ and hence give zero residue, which is ruled out by a direct check.
+
+Let $a_i$ and $b_j$ be the resulting ordinary row and column sums.
+At a boundary above the lowest $t$ bits, the difference of the total
+outgoing carries for rows and columns is forced to be
+\[
+ \Delta_t=\frac{\sum_j\res{b_j}{2^t}-\sum_i\res{a_i}{2^t}}{2^t}.
+\]
+To see this, add the low parts of all entries first by rows and then by
+columns. Therefore $\sum_i s(a_i)+\sum_t\Delta_t^+$ is a lower bound
+on the total number of set bits. The analogous column bound uses
+$(-\Delta_t)^+$. The audit enumerates one binary matrix at a time,
+starting with the high bits. After removing a proposed plane, apply
+the bounds again to the residual margins. The low $t$ bits of each
+margin do not change until fewer than $t$ planes remain.
+
+Finally test the residue modulo $Q$ by matching prefix and suffix sums
+in the resulting graph. At each state where the number of pending
+prefixes reaches the number of completions, match all of them against
+all suffixes and stop propagating those prefixes. Every completed
+path is accounted for, since each terminal has one empty suffix.
+The accumulated count is checked against direct dynamic programming.
+
+This audit found $135\,452\,751\,411$ paths in its matrix branch.
+The path totals in the two implementations count different intermediate
+objects. Both give exactly the same 56 surviving pairs, and for each
+of these only $X=V=0$ is possible. All $t_p$ are then multiples of
+three and $2^cH\equiv R\pmod{M_{540}}$, giving the required projection.
+
+\subsection{An alternative check from 540}
+The file \file{audit/tail.py} uses the final 100 triples from
+\file{lifts.py}, but has its own code for verifying them.
+In the four first doublings it changes some of the moduli used to test
+$Z$, including the use of $209924353$ at $T=1080$.
+This extra modulus works for the exponent period $2761P_*$ but fails
+for $P_*$. For this separate proof take $0\le j<2761g$ and replace
+$P_*$ by $2761P_*$ in the modular hypotheses of Claim~\ref{back}.
+The program verifies admissibility with that larger period. The lifting
+recurrence still ends at $P_*$, which suffices for the same conclusion.
+For the two residues $r,s$ of $Z/q_0$ modulo $q_1,q_2$, write
+$Z/q_0=r+q_1n$. A sorted table for $s/q_1$ modulo $q_2$ permits
+enumerating all possible $n$ in the prescribed interval.
+This gives $242$, $48\,045\,142$, $28$ and $51$ interval matches,
+respectively, again with only $Z=0$ after the weight test.
+The audit also recomputes the tripling modulus by a greatest common
+divisor and uses the signed sum $R-2Z$ for the remaining doublings.
+
+
+\section{Reproduction and formal scope}
+The \href{https://github.com/Kevinzhou123160/A365215-sparse-powers/tree/v1.0.0}{versioned archive}
+contains the finite checks, the length-180 list, the parameter table,
+the results by exponent and by weight, and execution logs. Run the
+commands below in \file{reproduction/}. The updated Lean files are
+under \file{formal/lean/}.
+For a full replication regenerate the period list using
+\file{scan/census.py}, \file{scan/stride.py}, or the C11 program and
+its driver \file{scan/portable.py}. Details, build commands and small
+tests are given in the accompanying README.
+Then, with Python 3.10 or later and assertions enabled, run
+\begin{verbatim}
+python -I -B solve.py
+python -I -B audit/run.py 4
+\end{verbatim}
+The first command also runs \file{bridge.py}, which checks that the
+actual moduli used in the two finite claims meet the stated divisor
+and period requirements. These include four initial moduli and 117
+distinct odd moduli at later stages. The large powers at the final
+length are only evaluated by modular exponentiation.
+
+The file \file{lean/A365215.lean} uses Lean 4.36.0 and Mathlib.
+It proves the folding inequality, nonvanishing, the exact block sum,
+and the deduction from Claims~\ref{front} and \ref{back} to the
+unbounded cutoff. The numerical table for $k<68$ is decided in the
+kernel. The conditional conclusions include the exact statement of
+\cite{lts}, the classification of Theorem~\ref{main}, the counts of
+all preimages through 50, and the equivalent form allowing repeated
+powers of two.
+
+\subsection{Additional kernel checks}
+The file \file{FrontJoin.lean} proves the equivalence between
+Claim~\ref{front} and a finite statement \file{FilterCheck} using the
+two periods, the 32 extensions and the exact bit-mask cost. One can
+combine all admissible tests into a single modulus by taking the gcd
+of $N_{540,10}$ with $3^{7+P}-3^7$. This leaves a free quotient less
+than $2^{217}$. The graph search and the triangle argument avoid
+enumerating this quotient directly. The file \file{Triangle.lean}
+justifies the lattice bounds and verifies the 44 genuine pairs in the
+triangle branch. The file \file{TriEnd.lean} also verifies all the
+off-diagonal triangle exclusions. Its check uses a positive linear
+form to bound the search. The graph branch still requires exclusions
+on other pairs and uniqueness on the 12 genuine graph pairs.
+
+For the second claim, \file{Parameters.lean} checks the entire chain of
+105 rows, the modular power conditions and the $3308$ tail residue
+tests by repeated squaring. The binary block arguments include the
+derivation of \eqref{double} and the CRT interval guarantee. For the
+four odd primes larger than three, the Lean companion uses the
+integer polynomial resultant with the cyclotomic polynomial to obtain
+the divisibility and norm bound.
+
+Three of the first four rows admit shorter checks not using the weight
+inequality in \eqref{double}. Write $z_q(j)$ for the standard residue on
+the right of that congruence at $v=j$. For $T=2160,4320$ use
+$q=q_0q_1$ and $u=q_2$. In each case $R<q$, so the only possible $Z$
+for a given class is $z_q(j)$. Compare any such $Z\le R$ with all
+classes modulo the period of $3^p$ at $u$. The only match occurs at
+zero in both classes, with $Z=0$.
+
+For $T=540$ use
+\[
+  q=23303237424187870863020771201,\quad u=33975937,\quad w=38737,
+\]
+with respective period multipliers $58853,113,269$. Let $A=z_q(j)$.
+As $R<42q$, write $Z=A+qk$ with $0\le k<42$. For the second
+class $l$ there is at most one possible quotient, namely
+\[
+ k=\res{(z_u(l)-A)I}{u},\qquad I=31370359,\qquad qI\equiv1\pmod u.
+\]
+Check the remaining modulus $w$ for every admissible $Z$. The only
+matches are at zero in all three classes. For efficiency, some rows
+mark buckets of size 8192 containing $\res{z_u(l)I-k}{u}$ for each
+$l$ and $0\le k<42$. Membership of $\res{AI}{u}$ in a marked bucket is
+necessary, and completeness of the masks is itself checked in Lean.
+For $i=66,67$, respectively, the first modulus permits $2\,438\,993$
+and $1\,829\,271$ positive values, the second leaves 10 and 5, and the
+third excludes all of them.
+
+At $T=1080$, \file{FinalChecks.lean} checks the interval candidates
+by a bucket search. For a first residue $A$ modulo $q$, write
+$Z=A+qk$. A second residue $z$ modulo $u$ determines $k$ modulo $u$.
+The bound $0\le k\le\lfloor R/q\rfloor<u$ leaves at most one choice.
+The checker verifies the bucket coverage and the weight bound for
+the surviving candidates.
+
+In \file{FinalAnswers.lean}, \file{all_lifts} proves
+Claim~\ref{back} unconditionally. The theorems \file{answer},
+\file{cutoff50} and \file{counts50} assume \file{FilterCheck}.
+Equivalently for the purpose of proving the stated maxima, the entry
+point \file{by_graph} takes \file{OtherExclusions} and
+\file{OtherUnique}. The external calculations supply these checks,
+including completeness of the length-180 census. The complete result
+remains a computer-assisted proof with partial formal verification.
+
+\paragraph{Authorship and verification.}
+Kevinzhou123160 is the public author handle. OpenAI Codex assisted
+extensively with mathematical development, computation, programming,
+Lean proofs and writing. The cross-checks were conducted within
+this project. This draft is available for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{dh}
+V.~S. Dimitrov and E.~W. Howe,
+\href{https://arxiv.org/abs/2105.06440}{Powers of 3 with few nonzero
+bits and a conjecture of Erd\H{o}s},
+\emph{Rocky Mountain Journal of Mathematics} \textbf{55} (2025), 45--61.
+See also the \href{https://ewhowe.com/papers/paper52.html}{authors' accompanying materials}.
+\bibitem{max}
+P. von Br\"omssen, \href{https://oeis.org/A365215}{A365215},
+The On-Line Encyclopedia of Integer Sequences, OEIS Foundation, 2023.
+\bibitem{count}
+P. von Br\"omssen, \href{https://oeis.org/A364650}{A364650},
+The On-Line Encyclopedia of Integer Sequences, OEIS Foundation, 2023.
+\bibitem{lts}
+Left to Solve, \href{https://lefttosolve.com/p/oeis-a365215}{A365215},
+problem statement and Lean formalization. The statement file in the
+Open Math Agents repository credits Sudharsan Rajendiran.
+\end{thebibliography}
+
+\noindent\small
+The source sequence data are attributed to the OEIS Foundation under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+Source, data and updates are available in the \href{https://github.com/Kevinzhou123160/A365215-sparse-powers}{public repository}.
+\end{document}

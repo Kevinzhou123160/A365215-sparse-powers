@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite the research draft and specify the version of the accompanying computational files."
+title: "Powers of three with at most fifty nonzero binary digits"
+type: software
+authors:
+  - name: "Kevinzhou123160"
+    website: "https://github.com/Kevinzhou123160"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/Kevinzhou123160/A365215-sparse-powers"
+url: "https://github.com/Kevinzhou123160/A365215-sparse-powers/releases/tag/v1.0.0"
+keywords:
+  - "binary digit sums"
+  - "powers of three"
+  - "A365215"
+  - "A364650"
+  - "computer-assisted proof"
+preferred-citation:
+  type: unpublished
+  title: "Powers of three with at most fifty nonzero binary digits"
+  authors:
+    - name: "Kevinzhou123160"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/Kevinzhou123160/A365215-sparse-powers/releases/tag/v1.0.0"

@@ -1,0 +1,6 @@
+'SparsePowers.Verified.all_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Verified.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Verified.by_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Verified.cutoff50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Verified.counts50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Verified.sums50' depends on axioms: [propext, Classical.choice, Quot.sound]

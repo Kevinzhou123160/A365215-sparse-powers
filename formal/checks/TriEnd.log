@@ -1,0 +1,3 @@
+'SparsePowers.FrontJoin.Triangle.Direct.finished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Direct.buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Direct.front_from_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
