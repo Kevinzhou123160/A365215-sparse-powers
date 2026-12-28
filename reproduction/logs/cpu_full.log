@@ -1,0 +1,43 @@
+SIMD width 8
+Python comparisons passed 131584 positions on each kernel
+range 0 287476712523000 threads 14 batches 33467 width 268435456
+0.0448% intermediate 192 hits 72 35.490 G/s seconds 3.63 eta 8096.5
+2.2321% intermediate 6799 hits 846 51.831 G/s seconds 123.80 eta 5422.6
+4.6614% intermediate 14116 hits 1728 54.937 G/s seconds 243.92 eta 4988.9
+7.5030% intermediate 22739 hits 2742 59.267 G/s seconds 363.94 eta 4486.6
+10.5090% intermediate 31729 hits 3814 62.420 G/s seconds 483.99 eta 4121.5
+13.5060% intermediate 40833 hits 4846 64.264 G/s seconds 604.17 eta 3869.2
+16.4701% intermediate 49746 hits 5938 65.353 G/s seconds 724.49 eta 3674.3
+19.4761% intermediate 58880 hits 7027 66.286 G/s seconds 844.67 eta 3492.3
+21.7530% intermediate 65728 hits 7846 64.798 G/s seconds 965.07 eta 3471.4
+23.8028% intermediate 71971 hits 8596 63.062 G/s seconds 1085.08 eta 3473.6
+26.4502% intermediate 80017 hits 9579 63.049 G/s seconds 1206.01 eta 3353.5
+28.5269% intermediate 86254 hits 10331 61.838 G/s seconds 1326.17 eta 3322.7
+30.8635% intermediate 93420 hits 11237 61.343 G/s seconds 1446.38 eta 3240.0
+33.3884% intermediate 101014 hits 12166 61.276 G/s seconds 1566.43 eta 3125.1
+35.8685% intermediate 108282 hits 13045 61.136 G/s seconds 1686.62 eta 3015.6
+38.3008% intermediate 115603 hits 13868 60.944 G/s seconds 1806.67 eta 2910.4
+40.7749% intermediate 123037 hits 14730 60.834 G/s seconds 1926.85 eta 2798.7
+43.6045% intermediate 131667 hits 15728 61.239 G/s seconds 2046.94 eta 2647.4
+46.5747% intermediate 140709 hits 16801 61.785 G/s seconds 2167.04 eta 2485.8
+49.5627% intermediate 150013 hits 17887 62.286 G/s seconds 2287.53 eta 2327.9
+52.5059% intermediate 158822 hits 18921 62.694 G/s seconds 2407.59 eta 2177.8
+55.4701% intermediate 167736 hits 19963 63.089 G/s seconds 2527.61 eta 2029.1
+58.4073% intermediate 176498 hits 20998 63.417 G/s seconds 2647.69 eta 1885.5
+61.2221% intermediate 184994 hits 21955 63.589 G/s seconds 2767.75 eta 1753.1
+64.1922% intermediate 193973 hits 23005 63.903 G/s seconds 2887.77 eta 1610.9
+67.2131% intermediate 203190 hits 24090 64.238 G/s seconds 3007.91 eta 1467.3
+69.9920% intermediate 211569 hits 25090 64.326 G/s seconds 3127.98 eta 1341.1
+72.9979% intermediate 220587 hits 26111 64.609 G/s seconds 3248.04 eta 1201.5
+76.0129% intermediate 229555 hits 27198 64.878 G/s seconds 3368.15 eta 1062.9
+78.8814% intermediate 238288 hits 28215 65.004 G/s seconds 3488.51 eta 934.0
+81.5707% intermediate 246470 hits 29242 64.981 G/s seconds 3608.67 eta 815.3
+84.4750% intermediate 255229 hits 30329 65.127 G/s seconds 3728.80 eta 685.3
+87.3047% intermediate 263816 hits 31346 65.207 G/s seconds 3848.96 eta 559.7
+89.8326% intermediate 271405 hits 32243 65.063 G/s seconds 3969.21 eta 449.2
+92.3575% intermediate 278889 hits 33162 64.926 G/s seconds 4089.40 eta 338.4
+94.9451% intermediate 286691 hits 34058 64.840 G/s seconds 4209.54 eta 224.1
+97.5328% intermediate 294319 hits 34962 64.760 G/s seconds 4329.56 eta 109.5
+100.0000% intermediate 301725 hits 35785 64.628 G/s seconds 4448.16 eta 0.0
+Result 35785 digest 492216f10bb7a52a847e88ad1af3b2bc91311fe69ab86dd4b6359d33d531bd77
+Exact agreement on 287476712523000 exponents

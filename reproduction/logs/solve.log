@@ -1,0 +1,54 @@
+Checking all stages after the separate full 180-bit census.
+Front moduli: 4 Back distinct odd moduli: 117
+All 105 lift parameters fit the bounded tests and final period.
+length 108 1913152 length 180 35785 extensions 162203 comparisons 17175463 joined pairs 90013
+joined triples SHA-256 6da63eb0a27a9940a580324b06f50719e7767f9b54735ec79f241466664d7da4
+slack histogram [(0, 43504), (1, 19671), (2, 11065), (3, 6675), (4, 3923), (5, 2321), (6, 1370), (7, 667), (8, 410), (9, 187), (10, 93), (11, 45), (12, 21), (13, 14), (14, 7), (15, 3), (16, 4), (17, 2), (18, 2), (20, 1), (21, 1), (22, 1), (23, 1), (24, 2), (25, 3), (26, 1), (28, 1), (30, 1), (31, 1), (32, 1), (33, 2), (34, 1), (35, 1), (36, 3), (37, 1), (39, 2), (40, 1), (41, 1), (42, 1), (44, 1), (45, 1)]
+graph tests 5000 seconds 40.9
+graph tests 10000 seconds 60.15
+graph tests 15000 seconds 78.64
+graph tests 20000 seconds 91.15
+graph tests 25000 seconds 103.84
+graph tests 30000 seconds 116.72
+graph tests 35000 seconds 133.74
+survivors by triangle and graph 44 12
+fewer than h+1 zero differences (i,j,h,count) [(9, 26393542042329, 3, 3), (7, 72206218604527, 1, 0), (8, 80835834617288, 0, 0), (7, 184969165538527, 1, 0), (7, 283045721806447, 0, 0)]
+triangle tests 54895 graph tests 35118 paths 135886412666 active 56 seconds 134.0
+T 540 to 1080 b 10 CRT tests 680 new period 15946881032863133295886944000
+T 1080 to 2160 b 10 CRT tests 55666029 new period 1103982875472478230790259988884763168000
+T 2160 to 4320 b 10 CRT tests 19 new period 28544581228216397135312962272604436471808000
+T 4320 to 8640 b 18 CRT tests 51 new period 262833023389820767273711776517385310980605476864000
+T 8640 to 25920, norm bound verified
+Tail steps 100 nonzero class tests 3308
+Final T 51074935686807595380291698781868523520 P 79436407055832517897798749479760694020257996763845128811959120891478016000 b 111
+Verified all 63 admissible exponents and both CSV tables.
+n    a(n)    count    exponents
+23    -1        0      -
+24    26        1      26
+25    30        3      28 29 30
+26    32        2      31 32
+27    36        1      36
+28    40        1      40
+29    34        1      34
+30    27        1      27
+31    -1        0      -
+32    39        2      35 39
+33    49        1      49
+34    45        4      33 37 44 45
+35    53        1      53
+36    38        1      38
+37    -1        0      -
+38    47        2      42 47
+39    56        4      41 43 54 56
+40    57        1      57
+41    50        2      48 50
+42    58        3      52 55 58
+43    -1        0      -
+44    -1        0      -
+45    66        2      46 66
+46    51        1      51
+47    67        1      67
+48    59        1      59
+49    62        1      62
+50    -1        0      -
+PASS A365215 n=23..50 given the census, seconds 160.76

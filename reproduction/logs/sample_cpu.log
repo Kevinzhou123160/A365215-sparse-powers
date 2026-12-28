@@ -1,0 +1,7 @@
+SIMD width 8
+Python comparisons passed 131584 positions on each kernel
+range 0 12399999 threads 4 batches 1 width 268435456
+100.0000% intermediate 60 hits 59 3.342 G/s seconds 0.00 eta 0.0
+Result 59 digest b677e91f25d4386279668a54e109d9033afb34ab0a096631e833b377466e48b4
+Exact agreement on 12399999 exponents
+Direct reference scan passed

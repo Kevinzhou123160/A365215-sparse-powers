@@ -1,0 +1,4 @@
+multiplication tests passed 8192 lanes
+100.0000% 31 59 18.18 G/s elapsed 0.0 eta 0.0
+PASS stride8 59 b677e91f25d4386279668a54e109d9033afb34ab0a096631e833b377466e48b4
+direct CPU check passed

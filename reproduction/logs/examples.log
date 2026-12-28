@@ -1,0 +1,7 @@
+T 540, i 66 positive Z after 1/2/3 moduli 2438993 10 0
+T 540, i 67 positive Z after 1/2/3 moduli 1829271 5 0
+Front moduli: 4 Back distinct odd moduli: 117
+All 105 lift parameters fit the bounded tests and final period.
+T 2160 extra candidates before last modulus 6
+T 4320 extra candidates before last modulus 197
+PASS direct enumeration of the examples for rows 1, 3 and 4

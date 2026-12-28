@@ -1,0 +1,148 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+PASS PowChecks
+'SparsePowers.binaryPow_eq' depends on axioms: [propext, Quot.sound]
+PASS Cubic
+'SparsePowers.Certificate.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS A365215
+'SparsePowers.fold_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.fold_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.rotated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_oeis_a365215.main_of_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.answer_from_two_finite_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.power_sum_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.tail.CubicStatement
+PASS a365.tail.OddLift
+'SparsePowers.OddLift.odd_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.OddLift.odd_lift_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.OddLift.odd_lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.lattice.DoubleLift
+'SparsePowers.double_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.double_lift_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.double_lift50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.double_lift_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.double_lift_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Dyadic.crt_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.prefix.FrontJoin
+'SparsePowers.FrontJoin.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.front_iff_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.both_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.keys_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.crt_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.rotated_col_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.target_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.join_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.front_of_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.front_iff_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Carry.value_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Carry.total_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Carry.diff_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Carry.exact_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Carry.diff_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.screen_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.graph_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.front_iff_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.real_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Masks.merge_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Masks.merge_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Masks.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Masks.planes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Masks.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Masks.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.joined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.front_iff_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.answer_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.tail.OddBlocks
+'SparsePowers.OddLift.lift_of_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.OddLift.lift_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.OddLift.prime_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.prefix.Triangle
+'SparsePowers.FrontJoin.Triangle.Lattice.congr_of_params' depends on axioms: [propext]
+'SparsePowers.FrontJoin.Triangle.Lattice.triangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Lattice.params_unique' depends on axioms: [propext, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.three_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.read_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.origin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Lattice.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Lattice.n_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Lattice.l_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Lattice.points_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.Lattice.points_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.diag_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.branch_counts' depends on axioms: [propext]
+'SparsePowers.FrontJoin.Triangle.diagonal_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.a365.prefix.Triangle.0.SparsePowers.FrontJoin.Triangle.trial_ok' depends on axioms: [propext]
+'SparsePowers.FrontJoin.Triangle.diagonal_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.diagonal_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.front_of_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.other_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.front_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.triangle_iff_buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.FrontJoin.Triangle.front_of_buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Parameters
+'SparsePowers.Certificate.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.auxPeriod' does not depend on any axioms
+PASS BackChain
+'SparsePowers.Certificate.from_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.induct_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.back_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.lattice.DoubleRow
+'SparsePowers.Certificate.double_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS a365.tail.OddRow
+'SparsePowers.Certificate.geometric_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.collapse_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.odd_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Orbit
+'SparsePowers.Certificate.Orbit.grid_spec' depends on axioms: [propext, Quot.sound]
+'SparsePowers.Certificate.Orbit.diff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Conclusion
+'SparsePowers.Certificate.back_of_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS OrbitProof
+'SparsePowers.Certificate.Orbit.pair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.Orbit.orbit_advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ThreeModuli
+'SparsePowers.Certificate.Orbit.first_params' does not depend on any axioms
+PASS FirstBlock0
+'SparsePowers.Certificate.Orbit.pt64' depends on axioms: [propext]
+PASS FirstBlock1
+'SparsePowers.Certificate.Orbit.pt65' depends on axioms: [propext]
+PASS OrbitNumbers
+'SparsePowers.Certificate.Orbit.checked3' depends on axioms: [propext]
+'SparsePowers.Certificate.Orbit.checked4' depends on axioms: [propext]
+PASS Reduced
+'SparsePowers.Certificate.later_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.back_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.classification_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.counts_of_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.answer_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ThreeProof
+'SparsePowers.Certificate.Orbit.triple_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.Orbit.triple_advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FirstBlock3
+'SparsePowers.Certificate.Orbit.pt67' depends on axioms: [propext]
+PASS FirstBlock2
+'SparsePowers.Certificate.Orbit.pt66' depends on axioms: [propext]
+PASS FirstCases
+'SparsePowers.Certificate.Orbit.first_cases' depends on axioms: [propext]
+PASS OneLeft
+'SparsePowers.Certificate.first_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.back_of_1080' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.cutoff50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.counts50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePowers.Certificate.last28' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Combined
+'SparsePowers.Certificate.answer_by_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 27 Lean modules in 286.8 s.
+Inspect the hypotheses of the last theorem. The original classification uses external checks.
